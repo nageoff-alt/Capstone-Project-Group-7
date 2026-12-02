@@ -1,17 +1,24 @@
 name: Run MATLAB Experiments
+
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
+
 jobs:
   run-matlab:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: matlab-actions/setup-matlab@v3
+
       - uses: matlab-actions/run-command@v3
         with:
           command: |
+            cd(fullfile(getenv('MW_ORIG_WORKING_FOLDER'), 'MATLAB Scripts'));
             run('Experiment_1_Baseline (1).m');
-            Experiment_2_Baseline;
-            Experiment_3_Baseline;
+            run('Experiment_2_Baseline.m');
+            run('Experiment_3_Baseline.m');
