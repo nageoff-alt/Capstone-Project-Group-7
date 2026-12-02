@@ -3,5 +3,7 @@ Cellular automata forest fire model in MATLAB analyzing tree density (85% vs. 70
 
 Done By:
 Geoffrey Kiiti  - 671895
+
 Elizabeth Ikigu - 674201 
+
 Aminah Bashir - 674220
